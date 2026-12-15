@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NASA | National Aeronautics and Space Administration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <!-- Pure CSS Mobile Toggle -->
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="hamburger" aria-label="Toggle Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <div class="nav-left">
+      <a href="#missions" class="nav-link">Explore ▾</a>
+      <div class="search-wrapper">
+        <input type="text" class="search-bar" placeholder="Search...">
+      </div>
+    </div>
+
+    <div class="nav-center">
+      <a href="#" class="logo" aria-label="NASA Home">
+        <img src="https://wikimedia.org" alt="NASA Logo">
+      </a>
+    </div>
+
+    <nav class="nav-right">
+      <a href="#news" class="nav-link">News & Events ▾</a>
+      <a href="#iotd" class="nav-link">Multimedia ▾</a>
+      <a href="#earth" class="nav-link live-badge">NASA+ <span class="badge">LIVE</span></a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <span class="tag">ARTEMIS II MISSION</span>
+        <h1>Humanity’s Return to the Moon</h1>
+        <p>Four astronauts will venture around the Moon on Artemis II, the first crewed mission on NASA’s path to establishing a long-term presence at the Moon for science and exploration.</p>
+        <div class="hero-actions">
+          <a href="#missions" class="btn-primary">Explore the Mission <span class="arrow">↗</span></a>
+        </div>
+      </div>
+
+      <!-- Hero Bottom Quick Links -->
+      <div class="hero-footer">
+        <a href="#missions" class="quick-card">
+          <span class="card-label">CURRENT MISSION</span>
+          <h4>International Space Station <span class="arrow">↗</span></h4>
+        </a>
+        <a href="#missions" class="quick-card">
+          <span class="card-label">DEEP SPACE</span>
+          <h4>James Webb Space Telescope <span class="arrow">↗</span></h4>
+        </a>
+        <a href="#missions" class="quick-card">
+          <span class="card-label">PLANETARY SCIENCE</span>
+          <h4>Mars Perseverance Rover <span class="arrow">↗</span></h4>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured News Section -->
+  <section id="news" class="featured-news">
+    <div class="container">
+      <div class="section-header">
+        <h2>Featured News</h2>
+        <a href="#" class="more-link">More NASA News <span class="arrow">↗</span></a>
+      </div>
+
+      <div class="news-grid">
+        <!-- Main Featured Card -->
+        <article class="news-card large">
+          <img src="https://unsplash.com" alt="Deep Space Nebula">
+          <div class="card-overlay">
+            <span class="read-time">4 MIN READ • ARTICLE</span>
+            <h3>Webb Captures New Details in Distant Star-Forming Region</h3>
+          </div>
+        </article>
+
+        <!-- Secondary Cards -->
+        <article class="news-card">
+          <img src="https://unsplash.com" alt="Earth from Space">
+          <div class="card-overlay">
+            <span class="read-time">3 MIN READ • EARTH</span>
+            <h3>Tracking Global Ocean Currents from Orbit</h3>
+          </div>
+        </article>
+
+        <div class="news-stack">
+          <article class="news-card small">
+            <img src="https://unsplash.com" alt="Astronaut Spacewalk">
+            <div class="card-overlay">
+              <span class="read-time">5 MIN READ • ISS</span>
+              <h3>Spacewalk Preparations Underway Aboard Orbital Lab</h3>
+            </div>
+          </article>
+
+          <article class="news-card small">
+            <img src="https://unsplash.com" alt="Mars Surface">
+            <div class="card-overlay">
+              <span class="read-time">2 MIN READ • MARS</span>
+              <h3>Perseverance Collects Ancient Lakebed Rock Sample</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Bleed Earth Feature Banner -->
+  <section id="earth" class="earth-banner">
+    <div class="earth-overlay"></div>
+    <div class="container earth-content">
+      <span class="tag">EARTH INFORMATION CENTER</span>
+      <h2>Explore Our Changing Planet</h2>
+      <p>See how NASA satellites monitor sea levels, air quality, and global temperatures in real time to help communities prepare for a changing climate.</p>
+      <a href="#" class="btn-primary">Discover Earth Data <span class="arrow">↗</span></a>
+    </div>
+  </section>
+
+  <!-- Image of the Day Section -->
+  <section id="iotd" class="iotd">
+    <div class="container iotd-grid">
+      <div class="iotd-text">
+        <span class="sub-tag">TODAY</span>
+        <h2>Image of the Day</h2>
+        <h3>Cosmic Cliffs of the Carina Nebula</h3>
+        <p>Star-forming dust and gas glow in vibrant hues as captured by NASA's space observatories, revealing thousands of newly formed stars hidden within dense cosmic clouds.</p>
+        <a href="#" class="btn-secondary">Browse Image Archive <span class="arrow">↗</span></a>
+      </div>
+      <div class="iotd-image">
+        <img src="https://unsplash.com" alt="Starry Night Sky and Milky Way">
+      </div>
+    </div>
+  </section>
+
+  <!-- Explore Topics Grid -->
+  <section id="missions" class="topics-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>More Topics from NASA</h2>
+      </div>
+      <div class="topics-grid">
+        <a href="#" class="topic-card">
+          <img src="https://unsplash.com" alt="Rocket Launch">
+          <div class="topic-overlay">
+            <h3>Missions <span class="arrow">↗</span></h3>
+          </div>
+        </a>
+        <a href="#" class="topic-card">
+          <img src="https://unsplash.com" alt="Astronaut">
+          <div class="topic-overlay">
+            <h3>Humans In Space <span class="arrow">↗</span></h3>
+          </div>
+        </a>
+        <a href="#" class="topic-card">
+          <img src="https://unsplash.com" alt="Planet">
+          <div class="topic-overlay">
+            <h3>Solar System <span class="arrow">↗</span></h3>
+          </div>
+        </a>
+        <a href="#" class="topic-card">
+          <img src="https://unsplash.com" alt="Galaxy">
+          <div class="topic-overlay">
+            <h3>The Universe <span class="arrow">↗</span></h3>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <img src="https://wikimedia.org" alt="NASA Logo" class="footer-logo">
+        <div class="footer-grid">
+          <div class="footer-about">
+            <h3>National Aeronautics and Space Administration</h3>
+            <p>NASA explores the unknown in air and space, innovates for the benefit of humanity, and inspires the world through discovery.</p>
+            <a href="#" class="join-link">Join Us <span class="arrow">↗</span></a>
+          </div>
+          <div class="footer-col">
+            <a href="#">Home</a>
+            <a href="#news">News & Events</a>
+            <a href="#iotd">Multimedia</a>
+            <a href="#">NASA+ LIVE</a>
+            <a href="#missions">Missions</a>
+          </div>
+          <div class="footer-col">
+            <a href="#">Humans in Space</a>
+            <a href="#earth">Earth & Climate</a>
+            <a href="#">The Solar System</a>
+            <a href="#">The Universe</a>
+            <a href="#">Science</a>
+          </div>
+          <div class="footer-col">
+            <a href="#">Aeronautics</a>
+            <a href="#">Technology</a>
+            <a href="#">Learning Resources</a>
+            <a href="#">About NASA</a>
+            <a href="#">NASA en Español</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="legal-links">
+          <a href="#">Sitemap</a>
+          <a href="#">For Media</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">FOIA</a>
+          <a href="#">No FEAR Act</a>
+          <a href="#">Accessibility</a>
+        </div>
+        <p>Page Last Updated: Dec 2026 • Responsive NASA Clone</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

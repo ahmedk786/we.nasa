@@ -1,0 +1,554 @@
+/* =========================================
+   1. VARIABLES & RESET
+   ========================================= */
+:root {
+  --nasa-black: #000000;
+  --nasa-dark: #111111;
+  --nasa-white: #ffffff;
+  --nasa-red: #fc3d21;
+  --nasa-red-hover: #d12a11;
+  --nasa-blue: #0b3d91;
+  --gray-text: #cccccc;
+  --border-dark: rgba(255, 255, 255, 0.2);
+  --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background-color: var(--nasa-black);
+  color: var(--nasa-white);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 60px);
+}
+
+/* Signature NASA Orange Circle Arrow */
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--nasa-red);
+  color: var(--nasa-white);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  margin-left: 6px;
+  transition: transform var(--transition), background-color var(--transition);
+}
+
+a:hover .arrow,
+.quick-card:hover .arrow {
+  transform: translate(2px, -2px);
+  background-color: var(--nasa-red-hover);
+}
+
+/* =========================================
+   2. NAVIGATION BAR & MOBILE MENU
+   ========================================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--nasa-black);
+  padding: 14px clamp(20px, 4vw, 48px);
+  border-bottom: 1px solid #222;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-left,
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex: 1;
+}
+
+.nav-right {
+  justify-content: flex-end;
+}
+
+.nav-link {
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+  transition: color 0.2s;
+}
+
+.nav-link:hover {
+  color: var(--nasa-red);
+}
+
+.search-bar {
+  background-color: #141414;
+  border: 1px solid #444;
+  color: var(--nasa-white);
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  width: 200px;
+  transition: border-color 0.2s, width 0.3s;
+}
+
+.search-bar:focus {
+  outline: none;
+  border-color: var(--nasa-white);
+  width: 240px;
+}
+
+.logo img {
+  height: 52px;
+  width: auto;
+}
+
+.badge {
+  border: 1px solid var(--nasa-red);
+  color: var(--nasa-white);
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  margin-left: 5px;
+  letter-spacing: 1px;
+}
+
+/* Mobile Hamburger Toggle (Hidden on Desktop) */
+.nav-toggle {
+  display: none;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1002;
+}
+
+.hamburger span {
+  width: 26px;
+  height: 2px;
+  background-color: var(--nasa-white);
+  transition: 0.3s;
+}
+
+/* =========================================
+   3. HERO SECTION
+   ========================================= */
+.hero {
+  position: relative;
+  min-height: 88vh;
+  background: url('https://unsplash.com') center/cover no-repeat;
+  display: flex;
+  align-items: stretch;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.55) 55%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: clamp(60px, 10vh, 110px);
+  padding-bottom: 36px;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 2.5px;
+  font-weight: 700;
+  color: var(--gray-text);
+  text-transform: uppercase;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  margin: 14px 0 22px;
+  letter-spacing: -0.5px;
+}
+
+.hero-content p {
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  color: #e6e6e6;
+  margin-bottom: 32px;
+  max-width: 560px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--nasa-red);
+  color: var(--nasa-white);
+  font-weight: 700;
+  padding: 15px 28px;
+  border-radius: 4px;
+  font-size: 1.05rem;
+  transition: background-color var(--transition);
+}
+
+.btn-primary .arrow {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+.btn-primary:hover {
+  background-color: var(--nasa-red-hover);
+}
+
+/* Hero Quick Links */
+.hero-footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  border-top: 1px solid var(--border-dark);
+  padding-top: 24px;
+  margin-top: 60px;
+}
+
+.card-label {
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  color: #bbbbbb;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.quick-card h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+}
+
+/* =========================================
+   4. FEATURED NEWS SECTION
+   ========================================= */
+.featured-news {
+  background-color: var(--nasa-white);
+  color: var(--nasa-black);
+  padding: clamp(50px, 7vw, 90px) 0;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 36px;
+}
+
+.section-header h2 {
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.more-link {
+  font-weight: 700;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 20px;
+  min-height: 480px;
+}
+
+.news-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.news-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  cursor: pointer;
+  background-color: #111;
+  min-height: 230px;
+}
+
+.news-stack .news-card {
+  flex: 1;
+}
+
+.news-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.news-card:hover img {
+  transform: scale(1.06);
+}
+
+.card-overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 24px;
+  background: linear-gradient(transparent 0%, rgba(0, 0, 0, 0.88) 100%);
+  color: var(--nasa-white);
+}
+
+.read-time {
+  font-size: 0.72rem;
+  letter-spacing: 1.8px;
+  color: #dddddd;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.news-card h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.news-card.large h3 {
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+}
+
+/* =========================================
+   5. EARTH BANNER
+   ========================================= */
+.earth-banner {
+  position: relative;
+  min-height: 60vh;
+  background: url('https://unsplash.com') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  padding: 80px 0;
+}
+
+.earth-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+.earth-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.earth-content h2 {
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  margin: 12px 0 18px;
+  max-width: 600px;
+  line-height: 1.1;
+}
+
+.earth-content p {
+  max-width: 540px;
+  font-size: 1.1rem;
+  color: #e0e0e0;
+  margin-bottom: 28px;
+}
+
+/* =========================================
+   6. IMAGE OF THE DAY
+   ========================================= */
+.iotd {
+  background-color: var(--nasa-white);
+  color: var(--nasa-black);
+  padding: clamp(60px, 7vw, 90px) 0;
+}
+
+.iotd-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: clamp(30px, 5vw, 60px);
+  align-items: center;
+}
+
+.sub-tag {
+  font-size: 0.78rem;
+  letter-spacing: 2.5px;
+  color: #555;
+  font-weight: 700;
+}
+
+.iotd-text h2 {
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 800;
+  margin: 6px 0 24px;
+}
+
+.iotd-text h3 {
+  font-size: 1.4rem;
+  margin-bottom: 14px;
+}
+
+.iotd-text p {
+  color: #333333;
+  margin-bottom: 28px;
+  font-size: 1.05rem;
+}
+
+.btn-secondary {
+  font-weight: 700;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.iotd-image {
+  overflow: hidden;
+  background-color: #000;
+}
+
+.iotd-image img {
+  width: 100%;
+  height: clamp(300px, 45vw, 480px);
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.iotd-image:hover img {
+  transform: scale(1.03);
+}
+
+/* =========================================
+   7. TOPICS GRID
+   ========================================= */
+.topics-section {
+  background-color: #f4f4f4;
+  color: var(--nasa-black);
+  padding: clamp(50px, 7vw, 85px) 0;
+}
+
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.topic-card {
+  position: relative;
+  height: 360px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background-color: #000;
+}
+
+.topic-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.topic-card:hover img {
+  transform: scale(1.08);
+}
+
+.topic-overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 24px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+  color: var(--nasa-white);
+}
+
+.topic-overlay h3 {
+  font-size: 1.35rem;
+  display: flex;
+  align-items: center;
+}
+
+/* =========================================
+   8. FOOTER
+   ========================================= */
+.footer {
+  background-color: var(--nasa-black);
+  color: var(--nasa-white);
+  padding: 70px 0 40px;
+}
+
+.footer-logo {
+  height: 62px;
+  margin-bottom: 28px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 45px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.footer-about h3 {
+  font-size: 1.35rem;
+  max-width: 360px;
+  margin-bottom: 14px;
+}
+
+.footer-about p {
+  color: #aaaaaa;
+  max-width: 420px;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.join-link {
+  font-weight: 700;}
